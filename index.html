@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year — Gift Card</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #2a1820, #0e0e12 70%);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      padding: 20px;
+    }
+    .stage {
+      width: 100%;
+      max-width: 390px;
+      perspective: 1400px;
+    }
+    .book {
+      position: relative;
+      width: 100%;
+      min-height: 460px;
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(.22,.8,.36,1);
+    }
+    .cover, .letter {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.45);
+    }
+    .cover {
+      background: linear-gradient(155deg, #991b1b, #450a0a);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      border: 1px solid rgba(251, 191, 36, .35);
+      overflow: hidden;
+    }
+    .ribbon-v {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 26px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #d97706, #fbbf24, #b45309);
+      opacity: .92;
+    }
+    .ribbon-h {
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 26px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #d97706, #fbbf24, #b45309);
+      opacity: .92;
+    }
+    .bow {
+      position: relative;
+      z-index: 2;
+      background: #fef3c7;
+      color: #78350f;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(20, 10, 12, .78);
+      padding: 24px 18px;
+      border-radius: 16px;
+      width: 100%;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: .3px;
+    }
+    .sub {
+      margin: 0 0 20px;
+      color: #fde68a;
+      font-size: 14px;
+    }
+    .open-btn {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #1f1300;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(245, 158, 11, .35);
+    }
+    .letter {
+      background: #fff9f2;
+      color: #231f20;
+      padding: 28px 24px;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid #f3e5d0;
+    }
+    .letter h2 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      color: #7f1d1d;
+      border-bottom: 1px dashed #d6c3a5;
+      padding-bottom: 8px;
+    }
+    .letter p {
+      margin: 0 0 12px;
+      line-height: 1.75;
+      font-size: 15px;
+    }
+    .sign {
+      margin-top: 14px;
+      font-weight: 700;
+      color: #450a0a;
+    }
+    .book.open {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="book" id="book">
+      <div class="cover">
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+        <div class="cover-content">
+          <div class="bow">🎀 Gift Sealed</div>
+          <h1>Happy New Year</h1>
+          <p class="sub">Aap ke liye aik chota sa gift</p>
+          <button class="open-btn" type="button" onclick="document.getElementById('book').classList.add('open')">
+            Open Gift
+          </button>
+        </div>
+      </div>
+      <div class="letter">
+        <div>
+          <h2>New Year Ki Maafi</h2>
+          <p>Assalam-o-Alaikum,</p>
+          <p>Naya saal shuru hone se pehle main dil se maafi mangna chahta hoon. Agar meri kisi baat, khamoshi ya ghalti se aap ka dil dukha ho to please mujhe maaf kar den.</p>
+          <p>Dua hai yeh naya saal aap ke liye bepanah khushiyan, sehat aur sukoon laye.</p>
+        </div>
+        <div class="sign">Dil se,<br />Aryan</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
